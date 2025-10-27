@@ -1,0 +1,274 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome back, {{ authService.userDisplayName() }}!</p>
+      </div>
+      <div class="header-right">
+        <div class="time-display">
+          <div class="current-time">{{ formatTime(currentTime()) }}</div>
+          <div class="current-date">{{ formatDate(currentTime()) }}</div>
+        </div>
+        <div class="user-info">
+          <div class="user-avatar">
+            {{ (authService.user()?.name || 'User').charAt(0).toUpperCase() }}
+          </div>
+          <div class="user-details">
+            <span class="user-name">{{ authService.user()?.name }}</span>
+            <span class="user-email">{{ authService.user()?.email }}</span>
+          </div>
+        </div>
+        <button class="logout-button" (click)="logout()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16,17 21,12 16,7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <!-- Key Metrics Overview -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon total-products">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+          </svg>
+        </div>
+        <div class="metric-content">
+          <h3>{{ totalProducts() }}</h3>
+          <p>Total Games/Software</p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon available-products">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+          </svg>
+        </div>
+        <div class="metric-content">
+          <h3>{{ availableProducts() }}</h3>
+          <p>Available for Funding</p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon funded-products">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div class="metric-content">
+          <h3>{{ fundedProducts() }}</h3>
+          <p>Ready to Purchase</p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon revenue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div class="metric-content">
+          <h3>{{ formatCurrency(totalRevenue()) }}</h3>
+          <p>Total Revenue</p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon active-rentals">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9,22 9,12 15,12 15,22"></polyline>
+          </svg>
+        </div>
+        <div class="metric-content">
+          <h3>{{ activeRentals() }}</h3>
+          <p>Active Shares</p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon funding-progress">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+          </svg>
+        </div>
+        <div class="metric-content">
+          <h3>{{ fundingProgress().percentage | number:'1.1-1' }}%</h3>
+          <p>Portfolio Funded</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="dashboard-grid">
+      <!-- Quick Actions -->
+      <div class="quick-actions-card">
+        <h3>Quick Actions</h3>
+        <div class="action-buttons">
+          <button class="action-button primary" (click)="navigateToNewProduct()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Add New Game/Software
+          </button>
+          <button class="action-button secondary" (click)="navigateToProducts()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+            </svg>
+            View All Games/Software
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Distribution -->
+      <div class="status-distribution-card">
+        <h3>Game/Software Status Distribution</h3>
+        <div class="status-list">
+          <div class="status-item">
+            <div class="status-indicator available"></div>
+            <span class="status-label">Available</span>
+            <span class="status-count">{{ statusDistribution().available }}</span>
+          </div>
+          <div class="status-item">
+            <div class="status-indicator partial"></div>
+            <span class="status-label">Partially Funded</span>
+            <span class="status-count">{{ statusDistribution().partiallyFunded }}</span>
+          </div>
+          <div class="status-item">
+            <div class="status-indicator funded"></div>
+            <span class="status-label">Fully Funded</span>
+            <span class="status-count">{{ statusDistribution().fullyFunded }}</span>
+          </div>
+          <div class="status-item">
+            <div class="status-indicator purchased"></div>
+            <span class="status-label">Purchased</span>
+            <span class="status-count">{{ statusDistribution().purchased }}</span>
+          </div>
+          <div class="status-item">
+            <div class="status-indicator rented"></div>
+            <span class="status-label">Rented</span>
+            <span class="status-count">{{ statusDistribution().rented }}</span>
+          </div>
+          <div class="status-item">
+            <div class="status-indicator sold"></div>
+            <span class="status-label">Sold</span>
+            <span class="status-count">{{ statusDistribution().sold }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Distribution -->
+      <div class="category-distribution-card">
+        <h3>Top Categories</h3>
+        <div class="category-list">
+          <div class="category-item" *ngFor="let item of categoryDistribution()">
+            <div class="category-bar">
+              <div class="category-fill" [style.width.%]="getCategoryPercentage(item.count)"></div>
+            </div>
+            <div class="category-info">
+              <span class="category-name">{{ item.category }}</span>
+              <span class="category-count">{{ item.count }} games</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Steam Metrics -->
+      <div class="steam-metrics-card">
+        <h3>Steam Metrics</h3>
+        <div class="steam-stats">
+          <div class="steam-stat">
+            <span class="stat-label">Average Steam Rating</span>
+            <span class="stat-value">{{ averageSteamRating() | number:'1.0-0' }}%</span>
+          </div>
+          <div class="steam-stat">
+            <span class="stat-label">Game Types</span>
+            <div class="game-types">
+              <span class="game-type" *ngFor="let type of gameTypes()">
+                {{ type.type }}: {{ type.count }}
+              </span>
+            </div>
+          </div>
+          <div class="steam-stat">
+            <span class="stat-label">Platforms</span>
+            <div class="platforms">
+              <span class="platform" *ngFor="let platform of platforms()">
+                {{ platform.platform }}: {{ platform.count }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Products -->
+      <div class="recent-products-card">
+        <div class="card-header">
+          <h3>Recent Games/Software</h3>
+          <button class="view-all-button" (click)="navigateToProducts()">View All</button>
+        </div>
+        <div class="products-list">
+          <div class="product-item" *ngFor="let product of recentProducts()" (click)="viewProduct(product)">
+            <div class="product-info">
+              <h4>{{ product.name }}</h4>
+              <p>{{ product.category }}</p>
+              <div class="product-meta">
+                <span class="product-price">{{ formatCurrency(product.buyingPrice) }}</span>
+                <span class="product-status" [class]="getStatusColor(product.status)">
+                  {{ getStatusLabel(product.status) }}
+                </span>
+              </div>
+            </div>
+            <div class="product-progress" *ngIf="product.status !== 'available'">
+              <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="calculateFundingPercentage(product)"></div>
+              </div>
+              <span class="progress-text">{{ calculateFundingPercentage(product) | number:'1.1-1' }}% funded</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Funding Overview -->
+      <div class="funding-overview-card">
+        <h3>Funding Overview</h3>
+        <div class="funding-stats">
+          <div class="funding-stat">
+            <span class="stat-label">Total Portfolio Value</span>
+            <span class="stat-value">{{ formatCurrency(fundingProgress().totalValue) }}</span>
+          </div>
+          <div class="funding-stat">
+            <span class="stat-label">Funded Amount</span>
+            <span class="stat-value">{{ formatCurrency(fundingProgress().fundedValue) }}</span>
+          </div>
+          <div class="funding-stat">
+            <span class="stat-label">Remaining to Fund</span>
+            <span class="stat-value">{{ formatCurrency(fundingProgress().totalValue - fundingProgress().fundedValue) }}</span>
+          </div>
+        </div>
+        <div class="funding-progress-bar">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="fundingProgress().percentage"></div>
+          </div>
+          <span class="progress-text">{{ fundingProgress().percentage | number:'1.1-1' }}% of portfolio funded</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

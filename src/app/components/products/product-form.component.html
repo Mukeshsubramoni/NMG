@@ -1,0 +1,212 @@
+<div class="product-form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode() ? 'Edit Product' : 'Add New Product' }}</h1>
+    <p>{{ isEditMode() ? 'Update product information' : 'Create a new product for collaboration' }}</p>
+  </div>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+    <div class="form-grid">
+      <!-- Basic Information -->
+      <div class="form-section">
+        <h2>Basic Information</h2>
+        
+        <div class="form-group">
+          <label for="name">Product Name *</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            placeholder="Enter product name"
+            [class.error]="getFieldError('name')"
+          />
+          <div class="error-message" *ngIf="getFieldError('name')">
+            {{ getFieldError('name') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description *</label>
+          <textarea
+            id="description"
+            formControlName="description"
+            placeholder="Describe the product in detail"
+            rows="4"
+            [class.error]="getFieldError('description')"
+          ></textarea>
+          <div class="error-message" *ngIf="getFieldError('description')">
+            {{ getFieldError('description') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select
+            id="category"
+            formControlName="category"
+            [class.error]="getFieldError('category')"
+          >
+            <option value="">Select a category</option>
+            @for (category of categories; track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+          <div class="error-message" *ngIf="getFieldError('category')">
+            {{ getFieldError('category') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tags">Tags</label>
+          <input
+            type="text"
+            id="tags"
+            formControlName="tags"
+            placeholder="Enter tags separated by commas (e.g., laptop, apple, professional)"
+          />
+          <small class="form-help">Separate multiple tags with commas</small>
+        </div>
+      </div>
+
+      <!-- Pricing Information -->
+      <div class="form-section">
+        <h2>Pricing Information</h2>
+        
+        <div class="form-group">
+          <label for="originalPrice">Original Price (₹) *</label>
+          <input
+            type="number"
+            id="originalPrice"
+            formControlName="originalPrice"
+            placeholder="Enter original market price"
+            min="1"
+            [class.error]="getFieldError('originalPrice')"
+          />
+          <div class="error-message" *ngIf="getFieldError('originalPrice')">
+            {{ getFieldError('originalPrice') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="buyingPrice">Buying Price (₹) *</label>
+          <input
+            type="number"
+            id="buyingPrice"
+            formControlName="buyingPrice"
+            placeholder="Enter the price you want to buy for"
+            min="1"
+            [class.error]="getFieldError('buyingPrice')"
+          />
+          <div class="error-message" *ngIf="getFieldError('buyingPrice')">
+            {{ getFieldError('buyingPrice') }}
+          </div>
+          <small class="form-help">This is the total amount needed to purchase the product</small>
+        </div>
+
+        <div class="form-group">
+          <label for="contactEmail">Game Email *</label>
+          <input
+            type="email"
+            id="contactEmail"
+            formControlName="contactEmail"
+            placeholder="Enter your email for contact"
+            [class.error]="getFieldError('contactEmail')"
+          />
+          <div class="error-message" *ngIf="getFieldError('contactEmail')">
+            {{ getFieldError('contactEmail') }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specifications -->
+    <div class="form-section">
+      <div class="section-header">
+        <h2>Product Specifications</h2>
+        <button type="button" class="add-spec-btn" (click)="addSpecification()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Specification
+        </button>
+      </div>
+
+      <div formArrayName="specifications" class="specifications-list">
+        @for (spec of specifications.controls; track $index; let i = $index) {
+          <div class="specification-item" [formGroupName]="i">
+            <div class="spec-inputs">
+              <div class="form-group">
+                <label [for]="'spec-key-' + i">Specification</label>
+                <input
+                  type="text"
+                  [id]="'spec-key-' + i"
+                  formControlName="key"
+                  placeholder="e.g., Processor, RAM, Storage"
+                  [class.error]="getSpecificationError(i, 'key')"
+                />
+                <div class="error-message" *ngIf="getSpecificationError(i, 'key')">
+                  {{ getSpecificationError(i, 'key') }}
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label [for]="'spec-value-' + i">Value</label>
+                <input
+                  type="text"
+                  [id]="'spec-value-' + i"
+                  formControlName="value"
+                  placeholder="e.g., Intel i7, 16GB, 512GB SSD"
+                  [class.error]="getSpecificationError(i, 'value')"
+                />
+                <div class="error-message" *ngIf="getSpecificationError(i, 'value')">
+                  {{ getSpecificationError(i, 'value') }}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="remove-spec-btn"
+              (click)="removeSpecification(i)"
+              [disabled]="specifications.length === 1"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message global-error" *ngIf="errorMessage()">
+      {{ errorMessage() }}
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="onCancel()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="isLoading()"
+        [class.loading]="isLoading()"
+      >
+        <span *ngIf="!isLoading()">
+          {{ isEditMode() ? 'Update Product' : 'Create Product' }}
+        </span>
+        <span *ngIf="isLoading()" class="loading-spinner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity="0.25"/>
+            <path d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"/>
+          </svg>
+          {{ isEditMode() ? 'Updating...' : 'Creating...' }}
+        </span>
+      </button>
+    </div>
+  </form>
+</div>
